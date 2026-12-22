@@ -11,6 +11,9 @@ import (
 
 type CategoryController struct{ web.Controller }
 
+// serviceGetCategoryDetails is a test seam; production uses the real service.
+var serviceGetCategoryDetails = services.GetCategoryDetails
+
 func (c *CategoryController) fail(status int, msg string) {
 	c.Ctx.Output.SetStatus(status)
 	c.Data["json"] = map[string]string{"error": msg}
@@ -24,7 +27,7 @@ func (c *CategoryController) GetDetails() {
 		c.fail(400, err.Error())
 		return
 	}
-	data, err := services.GetCategoryDetails(req.Context(), c.Ctx.Input.Param(":location"), filters)
+	data, err := serviceGetCategoryDetails(req.Context(), c.Ctx.Input.Param(":location"), filters)
 	switch {
 	case errors.Is(err, services.ErrInvalidLocation):
 		c.fail(400, "Invalid location")

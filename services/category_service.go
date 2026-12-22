@@ -13,6 +13,9 @@ import (
 var ErrInvalidLocation = errors.New("invalid location")
 var ErrLocationNotFound = errors.New("location not found")
 
+// repositoryGetCategoryDetails is a test seam; production uses the real repository.
+var repositoryGetCategoryDetails = repositories.GetCategoryDetails
+
 func GetCategoryDetails(
 	ctx context.Context,
 	location string,
@@ -31,7 +34,7 @@ func GetCategoryDetails(
 	)
 	defer cancel()
 
-	response, err := repositories.GetCategoryDetails(
+	response, err := repositoryGetCategoryDetails(
 		ctx,
 		location,
 		filters,
