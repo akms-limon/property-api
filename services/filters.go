@@ -54,6 +54,7 @@ func ParseFilters(raw string) (Filters, error) {
 			case "1", "true":
 				f[k] = true
 			case "0", "false":
+				f[k] = false
 			default:
 				return nil, fmt.Errorf("items must be 0, 1, false or true")
 			}
