@@ -2,12 +2,10 @@ package controllers
 
 import (
 	"context"
-	"crypto/subtle"
 	"errors"
 	"github.com/beego/beego/v2/server/web"
 	"log"
 	"net/http"
-	"os"
 	"property-api/services"
 )
 
@@ -21,16 +19,6 @@ func (c *CategoryController) fail(status int, msg string) {
 
 func (c *CategoryController) GetDetails() {
 	req := c.Ctx.Request
-	key := os.Getenv("API_KEY")
-	if key == "" {
-		c.fail(503, "API key not configured")
-		return
-	}
-	keys := req.Header.Values("X-Api-Key")
-	if len(keys) != 1 || subtle.ConstantTimeCompare([]byte(keys[0]), []byte(key)) != 1 {
-		c.fail(401, "Invalid API key")
-		return
-	}
 	filters, err := services.ParseFilters(req.URL.RawQuery)
 	if err != nil {
 		c.fail(400, err.Error())
