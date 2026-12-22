@@ -13,7 +13,7 @@ func TestParseFilters(t *testing.T) {
 		}
 	}
 	f, e := ParseFilters("")
-	if e != nil || f["items"] != false || f["limit"] != 20 {
+	if e != nil || f["items"] != true || f["limit"] != 20 {
 		t.Fatal(f, e)
 	}
 	for _, q := range []string{"items=0", "items=false", "items=1&guests=2&limit=20&pet_friendly=true&eco_friendly=true&min_price=100&max_price=250&amenities=10,27&property_type=1-2-4-5", "items=true&limit=100&guests=50&min_price=0.50&max_price=.5&cursor=BC-1", "property_type=2147483647&amenities=" + strings.Repeat("1,", 99) + "2"} {

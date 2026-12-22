@@ -11,7 +11,7 @@ func TestParseFiltersDefaults(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := Filters{"items": false, "limit": 20}
+	want := Filters{"items": true, "limit": 20}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %#v want %#v", got, want)
 	}

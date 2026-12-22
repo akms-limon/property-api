@@ -42,7 +42,7 @@ func ParseFilters(raw string) (Filters, error) {
 	if err != nil {
 		return nil, fmt.Errorf("invalid query encoding")
 	}
-	f := Filters{"items": false, "limit": 20}
+	f := Filters{"items": true, "limit": 20}
 	for k, vs := range q {
 		if len(vs) != 1 {
 			return nil, fmt.Errorf("duplicate query parameter")
