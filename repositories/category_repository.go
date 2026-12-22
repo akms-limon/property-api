@@ -17,13 +17,18 @@ func GetCategoryDetails(
         SELECT get_category_details_filtered($1::text, $2::jsonb)
     `
 
+	filterJSON, err := json.Marshal(filters)
+	if err != nil {
+		return nil, err
+	}
+
 	var response []byte
 
-	err := database.DB.QueryRow(
+	err = database.DB.QueryRow(
 		ctx,
 		query,
 		location,
-		filters,
+		string(filterJSON),
 	).Scan(&response)
 
 	if err != nil {
