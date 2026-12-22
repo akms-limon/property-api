@@ -1,0 +1,34 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Compiled Go binaries
+/property-api
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+
+# Go build artifacts
+/bin/
+/dist/
+/build/
+*.out
+coverage.out
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.swp
