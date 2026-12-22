@@ -16,6 +16,7 @@ var ErrLocationNotFound = errors.New("location not found")
 func GetCategoryDetails(
 	ctx context.Context,
 	location string,
+	filters map[string]any,
 ) (json.RawMessage, error) {
 
 	location = strings.TrimSpace(location)
@@ -33,6 +34,7 @@ func GetCategoryDetails(
 	response, err := repositories.GetCategoryDetails(
 		ctx,
 		location,
+		filters,
 	)
 
 	if err != nil {

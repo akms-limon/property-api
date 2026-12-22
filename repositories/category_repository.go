@@ -10,10 +10,11 @@ import (
 func GetCategoryDetails(
 	ctx context.Context,
 	location string,
+	filters map[string]any,
 ) (json.RawMessage, error) {
 
 	query := `
-        SELECT get_category_details($1)
+        SELECT get_category_details_filtered($1::text, $2::jsonb)
     `
 
 	var response []byte
@@ -22,6 +23,7 @@ func GetCategoryDetails(
 		ctx,
 		query,
 		location,
+		filters,
 	).Scan(&response)
 
 	if err != nil {
